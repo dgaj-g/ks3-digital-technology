@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Den — The Big Pitch | Year 10 Digital Technology Project</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+    padding-bottom: 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 200, 0, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(120, 80, 255, 0.25) 0%, transparent 40%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero .chip {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(255, 200, 0, 0.15);
+    border: 1px solid rgba(255, 200, 0, 0.4);
+    border-radius: 50px;
+    color: #ffd700;
+    font-size: 0.85em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .hero h1 {
+    font-size: clamp(2.5em, 7vw, 5em);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 0%, #ffd700 50%, #ff8c42 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero h2 {
+    font-size: clamp(1.1em, 2.5vw, 1.5em);
+    font-weight: 400;
+    color: #c9c9ff;
+    margin-bottom: 30px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-size: 2.2em;
+    font-weight: 900;
+    color: #ffd700;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.85em;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #888;
+    font-size: 0.9em;
+    animation: bob 2s ease-in-out infinite;
+    z-index: 1;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 24px;
+  }
+  .section-label {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: clamp(1.8em, 4vw, 2.6em);
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .section .lede {
+    font-size: 1.1em;
+    color: #c9c9ff;
+    margin-bottom: 30px;
+    max-width: 750px;
+  }
+
+  /* ===== MISSION CARD ===== */
+  .mission-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 36px;
+  }
+  .mission-card p {
+    font-size: 1.1em;
+    margin-bottom: 14px;
+    color: #e0e0ff;
+  }
+  .mission-card p:last-child { margin-bottom: 0; }
+  .mission-card .highlight {
+    color: #ffd700;
+    font-weight: 600;
+  }
+
+  /* ===== TEAM ROLES ===== */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .role-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .role-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 215, 0, 0.4);
+  }
+  .role-emoji {
+    font-size: 2.4em;
+    margin-bottom: 8px;
+  }
+  .role-card h3 {
+    color: #ffd700;
+    font-size: 1.15em;
+    margin-bottom: 8px;
+  }
+  .role-card p {
+    font-size: 0.92em;
+    color: #c0c0e0;
+  }
+
+  /* ===== STAGES ===== */
+  .stage {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 22px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .stage:hover { border-color: rgba(255, 215, 0, 0.3); }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+  .stage-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffd700, #ff8c42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    font-weight: 900;
+    color: #0f0c29;
+    flex-shrink: 0;
+  }
+  .stage-title { flex-grow: 1; }
+  .stage-title h3 {
+    font-size: 1.4em;
+    margin-bottom: 4px;
+  }
+  .stage-title .stage-meta {
+    font-size: 0.85em;
+    color: #ffd700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .stage-body p {
+    color: #d0d0e8;
+    margin-bottom: 14px;
+  }
+  .deliverables {
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid #ffd700;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+  .deliverables h4 {
+    color: #ffd700;
+    font-size: 0.85em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .deliverables ul {
+    list-style: none;
+    padding: 0;
+  }
+  .deliverables li {
+    padding: 7px 0 7px 28px;
+    position: relative;
+    color: #e0e0ff;
+    font-size: 0.96em;
+  }
+  .deliverables li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    color: #ffd700;
+    font-size: 1.2em;
+    top: 4px;
+  }
+
+  /* ===== PITCH DECK SLIDES ===== */
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .slide-card {
+    background: linear-gradient(135deg, rgba(120, 80, 255, 0.15), rgba(255, 215, 0, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+  }
+  .slide-num {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: #ffd700;
+    color: #0f0c29;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.78em;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .slide-card h4 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 1.05em;
+  }
+  .slide-card p {
+    font-size: 0.88em;
+    color: #c0c0e0;
+    line-height: 1.5;
+  }
+
+  /* ===== CRITERIA TABLE ===== */
+  .criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .criteria-table th, .criteria-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .criteria-table th {
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    font-size: 0.82em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .criteria-table tr:last-child td { border-bottom: none; }
+  .criteria-table .pts {
+    color: #ffd700;
+    font-weight: 800;
+    text-align: center;
+    width: 80px;
+  }
+  .criteria-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+  /* ===== IDEA PROMPTS ===== */
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .idea-chip {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #e0e0ff;
+    font-size: 0.92em;
+    transition: all 0.2s;
+  }
+  .idea-chip:hover {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+  }
+  .idea-chip strong {
+    display: block;
+    color: #ffd700;
+    margin-bottom: 4px;
+    font-size: 0.92em;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== TIPS ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .tip {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #4ecdc4;
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .tip-emoji {
+    font-size: 1.6em;
+    margin-bottom: 6px;
+  }
+  .tip h4 {
+    color: #4ecdc4;
+    margin-bottom: 6px;
+    font-size: 1em;
+  }
+  .tip p {
+    font-size: 0.92em;
+    color: #d0d0e8;
+  }
+
+  /* ===== TIME PLAN ===== */
+  .time-plan {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .time-plan p {
+    color: #d0d0e8;
+    margin-bottom: 14px;
+  }
+  .time-plan ul {
+    list-style: none;
+    padding: 0;
+  }
+  .time-plan li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e0e0ff;
+  }
+  .time-plan li:last-child { border-bottom: none; }
+  .time-plan li::before {
+    content: '⏱';
+    position: absolute;
+    left: 0;
+    top: 10px;
+  }
+  .time-plan strong { color: #ffd700; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 30px 20px;
+    color: #888;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9em;
+  }
+
+  /* ===== PRINT BUTTON ===== */
+  .print-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #ffd700, #ff8c42);
+    color: #0f0c29;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.95em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+    z-index: 100;
+    transition: transform 0.2s;
+  }
+  .print-btn:hover { transform: translateY(-3px); }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .hero, .section, .mission-card, .stage, .role-card, .slide-card,
+    .deliverables, .criteria-table, .idea-chip, .tip, .time-plan {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #ccc !important;
+    }
+    .hero h1, .section-label, .stage-title .stage-meta,
+    .deliverables h4, .role-card h3, .tip h4, .criteria-table th,
+    .idea-chip strong, .time-plan strong, .slide-num,
+    .hero-stat-num, .mission-card .highlight, .deliverables li::before {
+      color: #c19a00 !important;
+      -webkit-text-fill-color: #c19a00 !important;
+      background: #fff !important;
+    }
+    .hero { min-height: auto; padding: 30px 20px; }
+    .scroll-hint, .print-btn { display: none !important; }
+    .stage { page-break-inside: avoid; }
+    .stage-num { background: #ffd700 !important; color: #000 !important; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .stage { padding: 20px; }
+    .stage-num { width: 44px; height: 44px; font-size: 1.3em; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <!-- SCHOOL-BANNER-START -->
+<style>
+  .school-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    padding: 8px 18px 8px 8px;
+    margin-bottom: 24px;
+  }
+  .school-banner img { height: 42px; width: auto; }
+  .school-banner .school-name {
+    color: #ffd700;
+    font-size: 0.92em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .school-banner .school-name small {
+    display: block;
+    color: #c9c9ff;
+    font-weight: 400;
+    font-size: 0.78em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  @media print {
+    .school-banner { background: #fff !important; border: 1px solid #ccc !important; }
+    .school-banner .school-name { color: #302b63 !important; }
+    .school-banner .school-name small { color: #666 !important; }
+  }
+</style>
+<div class="school-banner">
+  <img src="data:image/png;base64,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" alt="School crest">
+  <div class="school-name">St Mary's Grammar School, Magherafelt<small>Year 10 Digital Technology</small></div>
+</div>
+<!-- SCHOOL-BANNER-END -->
+    <div class="chip">⚡ The Big Pitch — Group Project</div>
+    <h1>App Den</h1>
+    <h2>You and your team have <strong style="color:#ffd700;">5 hours</strong> to invent an app, design it, build a marketing plan, and pitch it to the class. Investors will be watching.</h2>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Lessons</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">9</div>
+        <div class="hero-stat-label">Stages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Slides</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100</div>
+        <div class="hero-stat-label">Marks</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">▼  Scroll down to see your mission</div>
+</div>
+
+<!-- THE BRIEF -->
+<div class="section">
+  <div class="section-label">The Brief</div>
+  <h2>Your Mission</h2>
+  <div class="mission-card">
+    <p>A group of investors are looking for the next big app. They've narrowed it down to your class. You and your team will form a <span class="highlight">tech start-up</span> and invent a brand new app — something nobody has built before, or a fresh take on an existing idea.</p>
+    <p>Your app must <span class="highlight">solve a real problem</span> for a clear group of users. It could help people learn, stay safe, save time, get fit, save money, find friends, look after the planet — anything that genuinely improves someone's life.</p>
+    <p>Over the project, you'll research, design, brand, plan and finally <span class="highlight">pitch your app</span> to the class using a PowerPoint presentation. The best teams will be the ones who can clearly explain <em>what</em> their app does, <em>who</em> it's for, <em>why</em> people will use it, and <em>how</em> it will make money.</p>
+    <p style="margin-top:20px;font-size:1.05em;"><strong style="color:#ffd700;">Final Goal:</strong> A polished PowerPoint pitch (12+ slides) presented live to the class, with every team member speaking.</p>
+  </div>
+</div>
+
+<!-- TEAM SETUP -->
+<div class="section">
+  <div class="section-label">Step 1 — Setup</div>
+  <h2>Build Your Start-up Team</h2>
+  <p class="lede">Teams of <strong>3 to 4</strong>. Pick a team / company name. Every member must have a clear role — but everyone helps with everything.</p>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-emoji">👔</div>
+      <h3>CEO / Project Lead</h3>
+      <p>Keeps the team on track. Makes sure every stage is finished. Leads the start of the pitch.</p>
+    </div>
+    <div class="role-card">
+      <div class="role-emoji">🎨</div>
+      <h3>Lead Designer</h3>
+      <p>In charge of the look — logo, colours, fonts, app screens. Owns the design slides in the pitch.</p>
+    </div>
+    <div class="role-card">
+      <div class="role-emoji">⚙️</div>
+      <h3>Product Manager</h3>
+      <p>Owns the features list and how the app works. Explains the walkthrough during the pitch.</p>
+    </div>
+    <div class="role-card">
+      <div class="role-emoji">📣</div>
+      <h3>Marketing Lead</h3>
+      <p>Owns the audience research, slogan, marketing campaign and money-making plan.</p>
+    </div>
+  </div>
+  <p style="margin-top:18px;font-size:0.95em;color:#aaa;">If your team has only 3 people, the CEO doubles up with one other role.</p>
+</div>
+
+<!-- STAGES -->
+<div class="section">
+  <div class="section-label">Step 2 — The Work</div>
+  <h2>The 9 Stages</h2>
+  <p class="lede">Move through the stages in order. Don't skip ahead — each stage feeds the next. Tick off every deliverable as you go. <strong>Nothing is optional.</strong></p>
+
+  <!-- STAGE 1 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">1</div>
+      <div class="stage-title">
+        <h3>Find the Problem</h3>
+        <div class="stage-meta">Research · Brainstorm</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>Every great app fixes something annoying. Before you even think about screens or buttons, your team has to agree on the <strong>problem</strong> you're solving.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>A list of at least <strong>10 problems</strong> people face in everyday life (school, home, hobbies, the planet, mental health, friendships, money, fitness…)</li>
+          <li>One chosen problem your team will tackle, written as a sentence: <em>"People struggle to ____ because ____."</em></li>
+          <li>A short paragraph (50+ words) explaining who is affected by this problem and how often</li>
+          <li>Evidence the problem is real — interview 3 classmates / family members and write down their answers</li>
+          <li>A check that no app already solves this perfectly — list 2 apps that come close and what they're missing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">2</div>
+      <div class="stage-title">
+        <h3>Design Your User</h3>
+        <div class="stage-meta">Audience · Persona</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>You can't design an app for everyone. Pick the people who need it most.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>A target audience description (age range, gender mix, location, what device they use)</li>
+          <li>A full <strong>user persona</strong> — invent a fictional user with: name, age, school/job, hobbies, daily routine, biggest frustration, favourite apps</li>
+          <li>A drawing or photo for your persona</li>
+          <li>A statement of <em>why</em> this person specifically would download your app</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">3</div>
+      <div class="stage-title">
+        <h3>Brand the App</h3>
+        <div class="stage-meta">Name · Logo · Identity</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>A great app needs a great name and look. First impressions matter — investors decide in seconds.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>At least <strong>5 possible app names</strong> — then a final choice with a reason</li>
+          <li>A check that no real app already has that name (Google it!)</li>
+          <li>A <strong>tagline / slogan</strong> — short, snappy, under 10 words</li>
+          <li>A logo design (drawn by hand, made in PowerPoint, or in any free tool — your choice)</li>
+          <li>A colour palette — exactly <strong>3 colours</strong> with HEX codes or paint-swatch names</li>
+          <li>One sentence explaining <em>why</em> those colours suit the app's mood</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">4</div>
+      <div class="stage-title">
+        <h3>Plan the Features</h3>
+        <div class="stage-meta">What it does</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>What can a user actually <em>do</em> in your app? Be specific — vague features will lose marks.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li><strong>5 must-have features</strong> — each with a sentence describing exactly what it does</li>
+          <li><strong>3 nice-to-have features</strong> — extras for version 2.0</li>
+          <li><strong>2 unique selling points (USPs)</strong> — things your app has that competitors don't</li>
+          <li>A short answer to: <em>"Why would someone use this app instead of [competitor]?"</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">5</div>
+      <div class="stage-title">
+        <h3>Sketch the Screens</h3>
+        <div class="stage-meta">Wireframes · UI</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>Time to draw what the app actually looks like. These are called <strong>wireframes</strong> — the blueprints of an app.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li><strong>At least 6 different screens</strong> — drawn on paper, in PowerPoint shapes, or any app</li>
+          <li>The 6 must include: <strong>login / sign-up</strong>, <strong>home / main menu</strong>, <strong>main feature in use</strong>, <strong>settings or profile</strong>, plus 2 of your own</li>
+          <li>Every screen labelled with a screen name and a 1-line description</li>
+          <li>A <strong>user journey diagram</strong> — arrows showing the path a user takes from opening the app to completing the main task</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 6 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">6</div>
+      <div class="stage-title">
+        <h3>Make Money</h3>
+        <div class="stage-meta">Monetisation</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>Investors want their money back — with profit. How will your app earn? Pick a model and justify it.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>A chosen monetisation model — pick from: <strong>free with ads</strong>, <strong>freemium</strong> (free + paid extras), <strong>subscription</strong>, <strong>one-off paid app</strong>, or <strong>in-app purchases</strong></li>
+          <li>A clear price (£X per month, £X per year, free with £X premium upgrade…)</li>
+          <li>A reason why this model fits your audience (a free app for kids = ads or freemium; a serious tool for adults = subscription)</li>
+          <li>An estimate: if 1,000 people downloaded the app, how much money would you make in the first month?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 7 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">7</div>
+      <div class="stage-title">
+        <h3>Plan the Marketing</h3>
+        <div class="stage-meta">Reach the audience</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>How will the world hear about your app? An app with no marketing dies on day one.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>A campaign idea with a name (e.g. <em>"#TidyTheRoom Challenge"</em>)</li>
+          <li>3 platforms you'll advertise on, with a reason for each (TikTok? YouTube? Posters in school? Why?)</li>
+          <li>One social media post mock-up — caption + image idea — written out in full</li>
+          <li>One launch day idea — something exciting that gets people talking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 8 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">8</div>
+      <div class="stage-title">
+        <h3>Build the Pitch Deck</h3>
+        <div class="stage-meta">PowerPoint · 12+ slides</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>Now combine everything into a slick PowerPoint pitch. The required slide list is below — your deck must include all of these in this order. Add extra slides if you have more to show.</p>
+      <div class="deliverables">
+        <h4>Rules for the deck</h4>
+        <ul>
+          <li>Brand colours and fonts must match your Stage 3 branding — every slide</li>
+          <li>No slide can be a wall of text — use bullets, images, and shapes</li>
+          <li>Every team member's name must appear on the title slide and the team slide</li>
+          <li>Use slide transitions and at least one animation — but don't overdo it</li>
+          <li>Save the file as <code>AppName_Pitch.pptx</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 9 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">9</div>
+      <div class="stage-title">
+        <h3>Rehearse & Pitch</h3>
+        <div class="stage-meta">Live presentation</div>
+      </div>
+    </div>
+    <div class="stage-body">
+      <p>The deck is only half of it. The pitch is your team standing up and selling the dream. Practice. Practice. Practice.</p>
+      <div class="deliverables">
+        <h4>You must produce</h4>
+        <ul>
+          <li>A pitch script — bullet points, not full sentences — for every slide</li>
+          <li>A clear plan for who speaks on which slide (everyone speaks at least 2 slides)</li>
+          <li>At least <strong>2 timed rehearsals</strong> — your pitch should be <strong>5 to 7 minutes long</strong></li>
+          <li>Three predicted questions the class might ask, with prepared answers</li>
+          <li>A live pitch to the class with no script in hand (cue cards allowed)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PITCH DECK SPEC -->
+<div class="section">
+  <div class="section-label">Pitch Deck Specification</div>
+  <h2>The 12 Required Slides</h2>
+  <p class="lede">Your PowerPoint <strong>must</strong> include all 12 of these slides, in this order. Add more if you want — but never fewer.</p>
+
+  <div class="deck-grid">
+    <div class="slide-card"><span class="slide-num">SLIDE 1</span><h4>Title Slide</h4><p>App name, logo, tagline, team name, every member's name.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 2</span><h4>The Problem</h4><p>What's broken in the world? Why does it matter? Use a statistic or a quote from your interviews.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 3</span><h4>Our Solution</h4><p>One sentence: what your app does. Plus an eye-catching image or mock-up.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 4</span><h4>Meet the Team</h4><p>Photos / avatars + role for each member. Show you're a real start-up.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 5</span><h4>Target User</h4><p>Your user persona — name, age, why they need this app.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 6</span><h4>App Walkthrough</h4><p>Show 3 of your wireframe screens. Talk the audience through what happens on each.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 7</span><h4>Key Features</h4><p>Your 5 must-have features as bold bullet points with icons.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 8</span><h4>What Makes Us Different</h4><p>Your two USPs. Why pick us instead of competitors? Comparison table works well.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 9</span><h4>The Market</h4><p>How many people could realistically download it? Where will it launch first?</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 10</span><h4>How We Make Money</h4><p>Your monetisation model + the £1,000-download estimate.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 11</span><h4>Marketing Plan</h4><p>Campaign name, the 3 platforms, your social post mock-up.</p></div>
+    <div class="slide-card"><span class="slide-num">SLIDE 12</span><h4>The Ask / Closing</h4><p>How much funding would you ask for? End with your tagline + "Any questions?"</p></div>
+  </div>
+</div>
+
+<!-- TIME PLAN -->
+<div class="section">
+  <div class="section-label">Time Guidance</div>
+  <h2>How to Pace Yourselves</h2>
+  <p class="lede">You have <strong>roughly 5 hours</strong> in total. There's no fixed lesson breakdown — keep moving through the stages and check the stage tracker every lesson. As a rough guide:</p>
+
+  <div class="time-plan">
+    <ul>
+      <li><strong>Stages 1–2 (Problem & User):</strong> ~50 minutes — research-heavy, takes longer than people expect</li>
+      <li><strong>Stage 3 (Branding):</strong> ~50 minutes — designs always need redrawing</li>
+      <li><strong>Stages 4–5 (Features & Wireframes):</strong> ~60 minutes — six screens is a lot</li>
+      <li><strong>Stages 6–7 (Money & Marketing):</strong> ~40 minutes</li>
+      <li><strong>Stage 8 (Build the deck):</strong> ~50 minutes — most of one full lesson</li>
+      <li><strong>Stage 9 (Rehearse & Pitch):</strong> ~50 minutes — practice the morning of, pitch in the afternoon</li>
+    </ul>
+    <p style="margin-top:14px;color:#aaa;font-size:0.92em;">⚠ Teams that finish "everything" in lesson 1 have not done the work properly. Read the deliverables again — you've missed something.</p>
+  </div>
+</div>
+
+<!-- SUCCESS CRITERIA -->
+<div class="section">
+  <div class="section-label">How You'll Be Marked</div>
+  <h2>Success Criteria — 100 Marks</h2>
+  <table class="criteria-table">
+    <thead>
+      <tr><th>Area</th><th>What we're looking for</th><th class="pts">Marks</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Problem & Audience</td><td>Real, well-explained problem; clear target user with persona</td><td class="pts">15</td></tr>
+      <tr><td>Branding</td><td>Strong name, working logo, consistent colours across the deck</td><td class="pts">10</td></tr>
+      <tr><td>Features & USPs</td><td>5 clear must-haves, 2 genuine USPs, sensible comparison to competitors</td><td class="pts">15</td></tr>
+      <tr><td>Wireframes</td><td>Six screens, all labelled, plus a user journey</td><td class="pts">10</td></tr>
+      <tr><td>Monetisation</td><td>Sensible model with reasoning and a working money estimate</td><td class="pts">10</td></tr>
+      <tr><td>Marketing Plan</td><td>Campaign name, three justified platforms, mock-up post, launch idea</td><td class="pts">10</td></tr>
+      <tr><td>Pitch Deck Quality</td><td>All 12 slides present, on-brand, no walls of text, polished</td><td class="pts">15</td></tr>
+      <tr><td>Pitch Delivery</td><td>Confident, within time, every member speaks, handles class questions</td><td class="pts">10</td></tr>
+      <tr><td>Teamwork</td><td>Everyone contributed, evidence of planning, met deadlines</td><td class="pts">5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- IDEAS -->
+<div class="section">
+  <div class="section-label">Stuck for Ideas?</div>
+  <h2>Twenty App Concept Sparks</h2>
+  <p class="lede">If your team can't agree on a problem, browse these for inspiration. <strong>Don't copy them directly</strong> — use them as a starting point and twist them into something new.</p>
+
+  <div class="ideas-grid">
+    <div class="idea-chip"><strong>FOCUS</strong>An app that locks you out of TikTok during homework hours.</div>
+    <div class="idea-chip"><strong>POCKETMATE</strong>A money-saving app for under-16s — savings goals, pocket money tracker.</div>
+    <div class="idea-chip"><strong>QUIZSPRINT</strong>30-second daily quizzes set by your friends to revise topics.</div>
+    <div class="idea-chip"><strong>RIDESHARE-SCHOOL</strong>Helps parents in the same area share school runs.</div>
+    <div class="idea-chip"><strong>STREAKBUDDY</strong>Habit-tracker where you and a friend keep streaks together.</div>
+    <div class="idea-chip"><strong>GREENRUN</strong>Earn points for walking instead of driving — spend on real rewards.</div>
+    <div class="idea-chip"><strong>MOODBOARD</strong>Daily mental-health check-in for teens with chat-style support.</div>
+    <div class="idea-chip"><strong>RECIPESPIN</strong>Tells you what to cook from whatever's in your fridge.</div>
+    <div class="idea-chip"><strong>CLUBHOOK</strong>Lets schools post all their clubs and after-school activities in one place.</div>
+    <div class="idea-chip"><strong>HOMEWORKHIVE</strong>Group your classmates by subject so they can revise together.</div>
+    <div class="idea-chip"><strong>BUSCATCH</strong>Live bus arrivals + warning when you need to leave to catch yours.</div>
+    <div class="idea-chip"><strong>PETPAL</strong>Reminders for feeding, walking, vet visits — for first-time pet owners.</div>
+    <div class="idea-chip"><strong>SECONDHAND</strong>Buy / swap school uniform with other parents in your area.</div>
+    <div class="idea-chip"><strong>SLEEPSCORE</strong>Helps teens build a healthier sleep routine without nagging.</div>
+    <div class="idea-chip"><strong>LOSTKEYS</strong>Crowdsourced lost-property board for your school.</div>
+    <div class="idea-chip"><strong>SAFEWALK</strong>Lets a parent see when you've safely arrived somewhere — no live tracking.</div>
+    <div class="idea-chip"><strong>TRADESPACE</strong>Trade old games and books with people in your year group.</div>
+    <div class="idea-chip"><strong>ROUTINE</strong>Plans your morning so you never forget kit, books, or PE gear.</div>
+    <div class="idea-chip"><strong>CHARITYSTEPS</strong>Walk for charity — companies sponsor each step you take.</div>
+    <div class="idea-chip"><strong>YOUR OWN</strong>Anything — as long as it solves a real problem.</div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="section">
+  <div class="section-label">Top Tips</div>
+  <h2>Advice From Real Pitchers</h2>
+  <div class="tips-grid">
+    <div class="tip">
+      <div class="tip-emoji">🎯</div>
+      <h4>Solve One Thing Brilliantly</h4>
+      <p>An app that does one thing really well always beats an app that does ten things badly. Resist the urge to add features.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-emoji">🗣️</div>
+      <h4>Tell a Story</h4>
+      <p>Start your pitch with a real-life moment your user has. "It's 11pm. Lily is panicking…" beats a list of features every time.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-emoji">⏱️</div>
+      <h4>Practice Out Loud</h4>
+      <p>Reading slides in your head is not practice. Stand up, time yourself, do it three times before pitch day.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-emoji">🎨</div>
+      <h4>Less Is More on Slides</h4>
+      <p>If a slide has more than 30 words on it, cut it down. Slides are a backdrop — you are the star.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-emoji">🤝</div>
+      <h4>Split the Talking</h4>
+      <p>Investors trust teams where everyone contributes. Make sure every member of your team speaks at least twice.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-emoji">💡</div>
+      <h4>Steal Like a Designer</h4>
+      <p>Look at real apps you love. What makes their logos / colours / home screens work? Borrow the ideas — make them your own.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DEADLINES / FAQ -->
+<div class="section">
+  <div class="section-label">Need to Know</div>
+  <h2>Quick FAQ</h2>
+  <div class="mission-card">
+    <p><strong style="color:#ffd700;">Q: Do we have to actually build the app?</strong><br>No. This is about the <em>idea</em>, the <em>design</em>, and the <em>pitch</em>. You're not coding it.</p>
+    <p style="margin-top:14px;"><strong style="color:#ffd700;">Q: Can our app be a game?</strong><br>Yes — but it still has to solve a problem (boredom counts!). You'll still need a target user, monetisation, marketing plan etc.</p>
+    <p style="margin-top:14px;"><strong style="color:#ffd700;">Q: Can we use AI to help?</strong><br>You can use it for ideas and feedback only. AI cannot write your pitch, design your logo, or do your wireframes. We will know.</p>
+    <p style="margin-top:14px;"><strong style="color:#ffd700;">Q: What if a team member doesn't pull their weight?</strong><br>Speak to your CEO first, then your teacher. Marks for teamwork are individual, not group-based.</p>
+    <p style="margin-top:14px;"><strong style="color:#ffd700;">Q: What software should we use?</strong><br>PowerPoint is the main one. For wireframes you can use PowerPoint shapes, paper, or any free design tool. Logos can be drawn or made in PowerPoint.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Project Pack</div>
+  <h2>The Six Files</h2>
+  <div class="tips-grid">
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">📋</div>
+      <h4 style="color:#ffd700;">This Brief <span style="font-size:0.7em;color:#aaa;">— index.html</span></h4>
+      <p>Student-facing project explanation. Walked through in Lesson 1, referred to throughout.</p>
+    </div>
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">📒</div>
+      <h4 style="color:#ffd700;"><a href="workbook.html" style="color:#ffd700;text-decoration:underline;">Student Workbook</a></h4>
+      <p>10-page printable A4 booklet — one page per stage. Each team prints one and brings it to every lesson.</p>
+    </div>
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">📊</div>
+      <h4 style="color:#ffd700;"><a href="AppDen_Pitch_Template.pptx" style="color:#ffd700;text-decoration:underline;">Pitch Template</a></h4>
+      <p>12 pre-laid-out slides matching the required deck. Teams open this and replace the placeholders with their own content.</p>
+    </div>
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">📱</div>
+      <h4 style="color:#ffd700;"><a href="AppDen_Wireframe_Template.pptx" style="color:#ffd700;text-decoration:underline;">Wireframe Template</a></h4>
+      <p>Cover slide + 6 blank phone-frame slides. Teams sketch their app inside the dashed canvas on each.</p>
+    </div>
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">✅</div>
+      <h4 style="color:#ffd700;"><a href="marksheet.html" style="color:#ffd700;text-decoration:underline;">Teacher Mark Sheet</a></h4>
+      <p>Two-page rubric scored across the 9 criteria, with band descriptors, individual adjustments and WWW/EBI feedback.</p>
+    </div>
+    <div class="tip" style="border-left-color:#ffd700;">
+      <div class="tip-emoji">🔒</div>
+      <h4 style="color:#ffd700;"><a href="teacher_pacing_guide.html" style="color:#ffd700;text-decoration:underline;">Teacher Pacing Guide</a></h4>
+      <p>Private lesson-by-lesson plan — what each lesson should produce, what to look for, what to chase.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>App Den — The Big Pitch</strong><br>St Mary's Grammar School, Magherafelt · Year 10 Digital Technology · Group Project · 6 × 50 minutes
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+
+</body>
+</html>

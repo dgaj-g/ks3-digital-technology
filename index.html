@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS3 Digital Technology — St Mary's Grammar School</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .school-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    padding: 10px 22px 10px 10px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+  .school-banner img { height: 50px; width: auto; }
+  .school-banner .school-name {
+    color: #ffd700;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .school-banner .school-name small {
+    display: block;
+    color: #c9c9ff;
+    font-weight: 400;
+    font-size: 0.78em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  h1 {
+    font-size: clamp(2.5em, 6vw, 4em);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #ffd700 50%, #ff8c42 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .lede {
+    font-size: 1.15em;
+    color: #c9c9ff;
+    margin-bottom: 50px;
+    max-width: 700px;
+  }
+
+  h2 {
+    font-size: 1.4em;
+    margin-bottom: 18px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85em;
+    font-weight: 800;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .topic-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    display: block;
+  }
+  .topic-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 215, 0, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .topic-card .meta {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .topic-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .topic-card p {
+    color: #c0c0e0;
+    font-size: 0.95em;
+    margin-bottom: 14px;
+  }
+  .topic-card .stats {
+    display: flex;
+    gap: 18px;
+    color: #aaa;
+    font-size: 0.82em;
+  }
+  .topic-card .stats span strong { color: #ffd700; }
+  .topic-card .arrow {
+    color: #ffd700;
+    font-weight: 800;
+    margin-top: 14px;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+  }
+
+  .empty-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #888;
+    font-size: 0.88em;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-banner">
+    <img src="App_Den_Project_KS3/school-logo.png" alt="School crest">
+    <div class="school-name">St Mary's Grammar School, Magherafelt<small>KS3 Digital Technology</small></div>
+  </div>
+
+  <h1>Digital Technology<br>Resources</h1>
+  <p class="lede">Interactive classroom resources for Key Stage 3 Digital Technology. Each topic pack includes a project brief, student workbook, teacher mark sheet, and any supporting templates.</p>
+
+  <h2>Available Topics</h2>
+  <div class="topic-grid">
+
+    <a class="topic-card" href="App_Den_Project_KS3/">
+      <div class="meta">⚡ Year 10 · Group Project</div>
+      <h3>App Den — The Big Pitch</h3>
+      <p>Teams invent an app, design it, plan how it earns money, and pitch it to the class. A 6-lesson Dragon's-Den-style project.</p>
+      <div class="stats">
+        <span><strong>6</strong> lessons</span>
+        <span><strong>9</strong> stages</span>
+        <span><strong>12+</strong> slides</span>
+      </div>
+      <div class="arrow">OPEN PROJECT →</div>
+    </a>
+
+    <div class="empty-card">More topics coming soon</div>
+
+  </div>
+
+  <footer>
+    <strong>St Mary's Grammar School, Magherafelt</strong> · KS3 Digital Technology · resources are open to use within the school
+  </footer>
+
+</div>
+</body>
+</html>
